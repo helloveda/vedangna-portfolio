@@ -27,3 +27,15 @@ main{min-height:65vh}.page{padding:clamp(2.5rem,7vw,5rem) 0}.page>h1{margin-bott
 nav a[aria-current]{color:var(--accent);text-decoration:underline;text-underline-offset:.4em}
 .prose{max-width:66ch;font-size:1.15rem}details{margin-bottom:.85rem}summary{cursor:pointer;color:var(--accent);font-weight:700}
 details p{margin:1rem 0 .25rem}.actions{margin-top:1.3rem}.home-panel{border-left:3px solid var(--accent);padding:1.5rem}.home-panel strong{display:block;font-size:2rem}
+
+/* Full-width layout with fluid gutters. */
+:root { --gutter: clamp(1rem, 4vw, 4.5rem); }
+body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+header, main, footer { width: 100%; margin: 0; }
+header, footer, main.page { padding-inline: var(--gutter); }
+main { flex: 1; min-height: 0; }
+main:has(.hero) { display: flex; }
+.hero { flex: 1; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: clamp(2rem, 6vh, 5rem); padding: clamp(2rem, 6vh, 5rem) var(--gutter); }
+.hero h1 { font-size: clamp(2.5rem, 5.5vw, 6.5rem); }
+.hero p { max-width: 75ch; }
+.home-panel { border-left: 0; border-top: 1px solid var(--line); padding: 1.5rem 0 0; }
